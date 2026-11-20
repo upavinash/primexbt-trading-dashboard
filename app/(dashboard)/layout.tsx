@@ -7,7 +7,7 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="dashboard-layout">
+    <div className="dashboard-layout" suppressHydrationWarning>
       <Sidebar />
       <div className="main-content">
         <Header />
