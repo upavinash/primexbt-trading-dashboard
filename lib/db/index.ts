@@ -5,12 +5,12 @@ import fs from 'fs';
 import * as schema from './schema';
 
 // Ensure the data directory exists
-const dataDir = path.join(process.cwd(), 'data');
+const dataDir = process.env.DATABASE_DIR || path.join(process.cwd(), 'data');
 if (!fs.existsSync(dataDir)) {
   fs.mkdirSync(dataDir, { recursive: true });
 }
 
-const dbPath = path.join(dataDir, 'trading.db');
+const dbPath = process.env.DATABASE_PATH || path.join(dataDir, 'trading.db');
 
 // Singleton pattern — reuse the same connection across hot reloads in dev
 declare global {
