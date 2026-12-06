@@ -519,28 +519,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
   const activeFiltersCount = (searchQuery ? 1 : 0) + (filterSymbol !== 'ALL' ? 1 : 0) + (filterMistake !== 'ALL' ? 1 : 0) + (filterStatus !== 'ALL' ? 1 : 0) + (selectedDate ? 1 : 0);
 
   return (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: '1.25rem',
-        maxWidth: '1280px',
-        margin: '0 auto',
-        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
-        color: '#F1F5F9',
-      }}
-    >
+    <div className="journal-page">
       {/* ── 1. HEADER (Simple & Clean) ───────────────────────────────────────── */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          flexWrap: 'wrap',
-          gap: '1rem',
-          paddingBottom: '0.25rem',
-        }}
-      >
+      <div className="journal-header">
         <div>
           <h1
             style={{
@@ -592,16 +573,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
       </div>
 
       {/* ── 2. TOOLBAR (One Slim Row, No Big Box) ───────────────────────────── */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.65rem',
-          flexWrap: 'wrap',
-        }}
-      >
+      <div className="journal-toolbar">
         {/* Search Input */}
-        <div style={{ position: 'relative', flex: '1 1 220px', maxWidth: '320px' }}>
+        <div className="journal-search-wrap">
           <IconSearch
             size={14}
             style={{
@@ -638,18 +612,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
         {/* Dropdown: Instrument */}
         <select
           id="select-instrument-filter"
+          className="journal-filter-select"
           value={filterSymbol}
           onChange={(e) => setFilterSymbol(e.target.value)}
-          style={{
-            backgroundColor: '#12151C',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            borderRadius: '8px',
-            padding: '0.45rem 0.75rem',
-            color: '#94A3B8',
-            fontSize: '0.825rem',
-            outline: 'none',
-            cursor: 'pointer',
-          }}
         >
           <option value="ALL">All Instruments</option>
           {availableSymbols.map((sym) => (
@@ -662,18 +627,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
         {/* Dropdown: Mistake Type */}
         <select
           id="select-mistake-filter"
+          className="journal-filter-select"
           value={filterMistake}
           onChange={(e) => setFilterMistake(e.target.value)}
-          style={{
-            backgroundColor: '#12151C',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            borderRadius: '8px',
-            padding: '0.45rem 0.75rem',
-            color: '#94A3B8',
-            fontSize: '0.825rem',
-            outline: 'none',
-            cursor: 'pointer',
-          }}
         >
           <option value="ALL">All Mistake Types</option>
           {MISTAKE_OPTIONS.map((m) => (
@@ -686,18 +642,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
         {/* Dropdown: Outcome */}
         <select
           id="select-outcome-filter"
+          className="journal-filter-select"
           value={filterStatus}
           onChange={(e) => setFilterStatus(e.target.value)}
-          style={{
-            backgroundColor: '#12151C',
-            border: '1px solid rgba(255, 255, 255, 0.06)',
-            borderRadius: '8px',
-            padding: '0.45rem 0.75rem',
-            color: '#94A3B8',
-            fontSize: '0.825rem',
-            outline: 'none',
-            cursor: 'pointer',
-          }}
         >
           <option value="ALL">All Outcomes</option>
           {TRADE_STATUS_OPTIONS.map((st) => (
@@ -732,16 +679,9 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
       </div>
 
       {/* ── 3. TWO-COLUMN LAYOUT (~70% Timeline / ~30% Sidebar) ─────────────── */}
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'minmax(0, 1fr) 290px',
-          gap: '1.5rem',
-          alignItems: 'start',
-        }}
-      >
+      <div className="journal-layout">
         {/* ── LEFT: Entries Timeline (~70%) ─────────────────────────────────── */}
-        <main style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <main className="journal-main">
           {selectedDate && (
             <div
               style={{
@@ -776,19 +716,7 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
 
           {groupedEntries.length === 0 ? (
             /* Empty State */
-            <div
-              style={{
-                backgroundColor: '#12151C',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
-                borderRadius: '12px',
-                padding: '3.5rem 1.5rem',
-                textAlign: 'center',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: '0.75rem',
-              }}
-            >
+            <div className="journal-empty-card">
               <div
                 style={{
                   width: '36px',
@@ -811,17 +739,7 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
               </p>
               <button
                 onClick={openCreateDrawer}
-                style={{
-                  marginTop: '0.5rem',
-                  backgroundColor: '#6366F1',
-                  color: '#FFFFFF',
-                  fontSize: '0.8rem',
-                  fontWeight: 500,
-                  padding: '0.45rem 0.9rem',
-                  borderRadius: '6px',
-                  border: 'none',
-                  cursor: 'pointer',
-                }}
+                className="journal-write-btn"
               >
                 + Write Entry
               </button>
@@ -1161,15 +1079,7 @@ export default function JournalClient({ initialEntries, availableSymbols }: Jour
         </main>
 
         {/* ── RIGHT: Compact Sticky Sidebar (~30%) ─────────────────────────── */}
-        <aside
-          style={{
-            position: 'sticky',
-            top: '5.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '1rem',
-          }}
-        >
+        <aside className="journal-sidebar">
           {/* Compact Calendar */}
           <div
             style={{
