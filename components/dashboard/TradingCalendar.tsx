@@ -138,28 +138,29 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
 
   return (
     <div
+      className="trading-calendar"
       style={{
         background: '#070b14',
         border: '1px solid rgba(255, 255, 255, 0.08)',
         borderRadius: '20px',
-        padding: '1.5rem',
         color: '#f1f5f9',
         boxShadow: '0 8px 32px rgba(0, 0, 0, 0.5)',
       }}
     >
       {/* ─── Top Filter Bar ─────────────────────────────────────────── */}
       <div
+        className="trading-calendar-filters"
         style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          flexWrap: 'wrap',
           gap: '1rem',
           marginBottom: '1.25rem',
         }}
       >
         {/* Time Tabs */}
         <div
+          className="calendar-time-tabs no-scrollbar"
           style={{
             display: 'inline-flex',
             background: 'rgba(255, 255, 255, 0.05)',
@@ -193,7 +194,7 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
         </div>
 
         {/* Pair Filter Pills */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+        <div className="calendar-pair-filters no-scrollbar" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{ fontSize: '0.75rem', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Pair:
           </span>
@@ -239,6 +240,7 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
 
       {/* ─── Month Navigator ────────────────────────────────────────── */}
       <div
+        className="calendar-month-nav"
         style={{
           display: 'flex',
           justifyContent: 'center',
@@ -266,7 +268,7 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
         >
           ‹
         </button>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.01em', margin: 0 }}>
+        <h2 className="calendar-month-title" style={{ fontSize: '1.25rem', fontWeight: '700', letterSpacing: '-0.01em', margin: 0 }}>
           {monthName}
         </h2>
         <button
@@ -292,9 +294,9 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
 
       {/* ─── Top Cards (Total P&L and Monthly Goal) ──────────────────── */}
       <div
+        className="calendar-summary-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
           gap: '1rem',
           marginBottom: '1.5rem',
         }}
@@ -312,8 +314,8 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
             Total P&amp;L ({selectedSymbol === 'ALL' ? 'All Pairs' : selectedSymbol})
           </div>
           <div
+            className="calendar-total-pnl"
             style={{
-              fontSize: '2rem',
               fontWeight: '800',
               fontFamily: 'var(--font-mono)',
               color: monthlyStats.totalPnl >= 0 ? '#00dc82' : '#f43f5e',
@@ -328,7 +330,7 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
         </div>
 
         {/* Monthly Goal Card */}
-        <div
+          <div
           style={{
             background: '#0d1322',
             border: '1px solid rgba(255, 255, 255, 0.06)',
@@ -419,15 +421,13 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
 
       {/* ─── Days of Week Header ────────────────────────────────────── */}
       <div
+        className="calendar-weekdays"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
-          gap: '0.6rem',
           textAlign: 'center',
-          fontSize: '0.75rem',
           fontWeight: '700',
           color: '#64748b',
-          letterSpacing: '0.06em',
           marginBottom: '0.6rem',
         }}
       >
@@ -442,10 +442,10 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
 
       {/* ─── Calendar Grid ──────────────────────────────────────────── */}
       <div
+        className="calendar-grid"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(7, 1fr)',
-          gap: '0.6rem',
         }}
       >
         {calendarCells.map((cell, idx) => {
@@ -453,9 +453,8 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
             return (
               <div
                 key={`empty-${idx}`}
+                className="calendar-day-cell calendar-day-empty"
                 style={{
-                  aspectRatio: '1 / 1.05',
-                  minHeight: '80px',
                   opacity: 0.15,
                 }}
               />
@@ -490,13 +489,10 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
           return (
             <div
               key={cell.dateKey}
+              className="calendar-day-cell"
               style={{
-                aspectRatio: '1 / 1.05',
-                minHeight: '80px',
                 background: bg,
                 border: `1px solid ${borderColor}`,
-                borderRadius: '14px',
-                padding: '0.5rem 0.6rem',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
@@ -510,8 +506,7 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
               }
             >
               {/* Day Number Header */}
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', fontSize: '0.72rem', color: textColor }}>
-                <span>📅</span>
+              <div className="calendar-day-label" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem', color: textColor }}>
                 <span style={{ fontWeight: '700' }}>{cell.day}</span>
               </div>
 
@@ -519,8 +514,8 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
               <div style={{ textAlign: 'center', margin: 'auto 0' }}>
                 {hasTrades ? (
                   <div
+                    className="calendar-day-pnl"
                     style={{
-                      fontSize: '0.95rem',
                       fontWeight: '800',
                       fontFamily: 'var(--font-mono)',
                       color: isProfitable ? '#34d399' : isLoss ? '#f87171' : '#f1f5f9',
@@ -535,8 +530,8 @@ export default function TradingCalendar({ settlementData, allSymbols }: TradingC
               </div>
 
               {/* Trade Count Footer */}
-              <div style={{ fontSize: '0.65rem', textAlign: 'center', color: hasTrades ? textColor : '#334155', fontWeight: '500' }}>
-                {hasTrades ? `${cell.trades} trade${cell.trades > 1 ? 's' : ''}` : ''}
+              <div className="calendar-day-trades" style={{ textAlign: 'center', color: hasTrades ? textColor : '#334155', fontWeight: '500' }}>
+                {hasTrades ? <><span className="calendar-trade-count">{cell.trades}</span><span className="calendar-trade-label"> trade{cell.trades > 1 ? 's' : ''}</span></> : ''}
               </div>
             </div>
           );

@@ -53,7 +53,7 @@ export default async function DashboardPage() {
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       {/* Welcome Banner */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
+      <div className="welcome-banner">
         <div>
           <h1>Welcome, Avinash</h1>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.25rem' }}>
@@ -182,7 +182,7 @@ export default async function DashboardPage() {
             <span className="badge badge-blue">ALL PAIRS</span>
           </div>
           <div className="card-body">
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(110px, 1fr))', gap: '0.75rem' }}>
+            <div className="portfolio-breakdown-grid">
               <div style={{ padding: '0.65rem', background: 'var(--bg-elevated)', borderRadius: 'var(--radius-md)' }}>
                 <div className="num-label">BTC/USDT</div>
                 <div style={{ fontSize: '1rem', fontWeight: '700', color: '#38bdf8', marginTop: '0.2rem' }}>

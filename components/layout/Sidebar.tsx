@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
+import { useEffect, useState } from 'react';
 
 interface NavItem {
   href: string;
@@ -22,9 +23,50 @@ const navItems: NavItem[] = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    setIsOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === 'Escape') setIsOpen(false);
+    }
+
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [isOpen]);
 
   return (
-    <aside className="sidebar">
+    <>
+      <div className="mobile-nav-bar">
+        <div className="mobile-nav-brand">
+          <div className="logo-icon">A</div>
+          <span className="logo-title">Trading Dashboard</span>
+        </div>
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="dashboard-sidebar"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          <span aria-hidden="true">{isOpen ? '×' : '☰'}</span>
+        </button>
+      </div>
+      {isOpen && (
+        <button
+          type="button"
+          className="mobile-menu-backdrop"
+          aria-label="Close navigation menu"
+          onClick={() => setIsOpen(false)}
+        />
+      )}
+      <aside id="dashboard-sidebar" className={`sidebar ${isOpen ? 'is-open' : ''}`}>
       {/* Logo */}
       <div className="sidebar-logo">
         <div className="logo-icon">A</div>
@@ -41,7 +83,8 @@ export default function Sidebar() {
           <Link
             key={item.href}
             href={item.href}
-            className={`nav-item ${pathname === item.href ? 'active' : ''}`}
+            className={`nav-item ${pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`)) ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
           >
             <span className="nav-icon">{item.icon}</span>
             <span>{item.label}</span>
@@ -53,7 +96,8 @@ export default function Sidebar() {
           <Link
             key={item.href}
             href={item.href}
-            className={`nav-item ${pathname === item.href ? 'active' : ''}`}
+            className={`nav-item ${pathname === item.href || (item.href !== '/' && pathname.startsWith(`${item.href}/`)) ? 'active' : ''}`}
+            onClick={() => setIsOpen(false)}
           >
             <span className="nav-icon">{item.icon}</span>
             <span>{item.label}</span>
@@ -72,6 +116,7 @@ export default function Sidebar() {
           <span>Sign Out</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

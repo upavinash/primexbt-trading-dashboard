@@ -30,7 +30,7 @@ export default async function Header() {
 
   return (
     <header className="header">
-      <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+      <div className="header-status">
         <div
           className={`status-dot ${hasApiKeys ? 'pending' : 'offline'}`}
           data-tooltip={hasApiKeys ? 'API key configured' : 'No API key configured'}
@@ -50,7 +50,7 @@ export default async function Header() {
         )}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+      <div className="header-actions">
         <SyncButton hasApiKeys={hasApiKeys} />
         
         <div style={{ 

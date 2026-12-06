@@ -453,6 +453,12 @@ tbody td {
   flex-direction: column;
   z-index: 100;
   overflow: hidden;
+  transition: transform var(--transition-base);
+}
+
+.mobile-nav-bar,
+.mobile-menu-backdrop {
+  display: none;
 }
 
 .main-content {
@@ -475,6 +481,35 @@ tbody td {
   top: 0;
   z-index: 50;
   backdrop-filter: blur(12px);
+}
+
+.header-status,
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.header-status {
+  flex-wrap: wrap;
+}
+
+.header-actions {
+  gap: 1rem;
+}
+
+.welcome-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.welcome-banner > div:last-child {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
 }
 
 .page-content {
@@ -590,9 +625,69 @@ tbody td {
 /* ─── Grid Layouts ──────────────────────────────────────────────────────────── */
 .metrics-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
 }
+
+.portfolio-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem;
+}
+
+.trading-calendar {
+  padding: 1.5rem;
+}
+
+.calendar-summary-grid {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.calendar-total-pnl {
+  font-size: 2rem;
+}
+
+.calendar-time-tabs,
+.calendar-pair-filters {
+  max-width: 100%;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+}
+
+.calendar-time-tabs > button,
+.calendar-pair-filters > button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.calendar-pair-filters > span {
+  flex: 0 0 auto;
+}
+
+.calendar-month-title {
+  font-size: 1.25rem;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  gap: 0.6rem;
+}
+
+.calendar-weekdays {
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.calendar-day-cell {
+  min-width: 0;
+  aspect-ratio: 1 / 1.05;
+  padding: 0.5rem 0.6rem;
+  border-radius: 12px;
+}
+
+.calendar-day-label { font-size: 0.72rem; }
+.calendar-day-pnl { font-size: 0.95rem; overflow-wrap: anywhere; }
+.calendar-day-trades { font-size: 0.65rem; }
 
 .content-grid {
   display: grid;
@@ -612,14 +707,128 @@ tbody td {
 }
 
 @media (max-width: 768px) {
-  .sidebar { transform: translateX(-100%); }
+  .dashboard-layout { flex-direction: column; }
+  .mobile-nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 130;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.5rem 1rem;
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .mobile-nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    min-width: 0;
+  }
+  .mobile-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 1.35rem;
+    cursor: pointer;
+  }
+  .sidebar {
+    top: 56px;
+    left: 0;
+    width: min(300px, 86vw);
+    height: calc(100dvh - 56px);
+    transform: translateX(-105%);
+    z-index: 150;
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  .mobile-menu-backdrop {
+    position: fixed;
+    inset: 56px 0 0;
+    z-index: 140;
+    display: block;
+    width: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, 0.58);
+  }
   .main-content { margin-left: 0; }
-  .metrics-grid { grid-template-columns: 1fr 1fr; }
+  .header {
+    height: auto;
+    min-height: 64px;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.875rem 1rem;
+  }
+  .header-status,
+  .header-actions { justify-content: space-between; }
+  .welcome-banner {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .welcome-banner > div:last-child { width: 100%; }
+  .welcome-banner > div:last-child .btn { flex: 1 1 auto; }
+  .metrics-grid { grid-template-columns: 1fr; }
+  .metric-card { min-width: 0; }
+  .metric-value { overflow-wrap: anywhere; }
+  .page-content { padding: 1rem; }
   .content-grid-3 { grid-template-columns: 1fr; }
 }
 
+@media (min-width: 769px) and (max-width: 1023px) {
+  .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 @media (max-width: 480px) {
-  .metrics-grid { grid-template-columns: 1fr; }
+  .header-actions > div:last-child span:last-child { display: none; }
+  .page-content { padding: 0.75rem; }
+}
+
+.table-container table {
+  min-width: 640px;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (max-width: 640px) {
+  .card-header,
+  .card-body { padding: 1rem; }
+  .portfolio-breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trading-calendar { padding: 0.75rem; border-radius: 10px !important; }
+  .trading-calendar-filters { align-items: stretch !important; flex-direction: column; gap: 0.6rem !important; }
+  .calendar-time-tabs { width: 100%; }
+  .calendar-time-tabs > button { padding: 0.45rem 0.75rem !important; font-size: 0.75rem !important; }
+  .calendar-pair-filters { width: 100%; }
+  .calendar-pair-filters > button { padding: 0.35rem 0.65rem !important; font-size: 0.7rem !important; }
+  .calendar-month-nav { gap: 0.75rem !important; margin-bottom: 0.75rem !important; }
+  .calendar-month-title { font-size: 1rem !important; }
+  .calendar-summary-grid { grid-template-columns: 1fr; gap: 0.65rem !important; margin-bottom: 0.85rem !important; }
+  .calendar-total-pnl { font-size: 1.5rem !important; overflow-wrap: anywhere; }
+  .calendar-weekdays,
+  .calendar-grid { gap: 0.2rem !important; }
+  .calendar-weekdays { font-size: 0.55rem !important; letter-spacing: 0 !important; margin-bottom: 0.25rem !important; }
+  .calendar-day-cell { aspect-ratio: 1; padding: 0.2rem 0.12rem; border-radius: 6px; }
+  .calendar-day-label { font-size: 0.6rem; }
+  .calendar-day-pnl { font-size: 0.55rem; line-height: 1.1; }
+  .calendar-day-trades { font-size: 0.5rem; }
 }
 
 /* ─── Animations ────────────────────────────────────────────────────────────── */

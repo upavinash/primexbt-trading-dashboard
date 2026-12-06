@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import './globals.css';
 import { initDb } from '@/lib/db/migrate';
 
@@ -16,6 +16,11 @@ export const metadata: Metadata = {
   },
   description: 'Personal PrimeXBT trading analytics dashboard for Avinash',
   robots: 'noindex, nofollow',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
 };
 
 export default function RootLayout({

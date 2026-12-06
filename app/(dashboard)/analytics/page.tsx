@@ -202,7 +202,7 @@ export default async function AnalyticsPage() {
           <span className="badge badge-gold">MULTI-ASSET</span>
         </div>
         <div className="card-body">
-          <div style={{ overflowX: 'auto' }}>
+          <div className="table-container">
             <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border)', textAlign: 'left', color: 'var(--text-muted)' }}>
